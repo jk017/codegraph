@@ -1,0 +1,6 @@
+# One question per line. "expect" = parts of symbol names or file paths that a good answer needs.
+# Write 20-50 real questions from your team. Use them before and after each change.
+{"q": "where is the wheel speed limited?", "expect": ["clamp", "Motor::setSpeed"]}
+{"q": "how is an order saved to the database?", "expect": ["OrderService::save", "OrderRepository::persist"]}
+{"q": "OrderService::save", "expect": ["OrderService::save"]}
+{"q": "which class sends frames on the CAN bus?", "expect": ["bus_send"]}

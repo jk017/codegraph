@@ -1,0 +1,15 @@
+// Merge the "mcp" block into opencode.json in the repo root (or ~/.config/opencode/opencode.json).
+// OpenCode V1 format. For OpenCode V2, put the server under "mcp": { "servers": { ... } }.
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "codegraph": {
+      "type": "local",
+      "command": ["codegraph", "--config", "/path/to/repo/codegraph.toml", "serve"],
+      "enabled": true
+    }
+  },
+  // Optional: tell the agent to use the tools first. Put this text in AGENTS.md:
+  // "For questions about this code base, call codegraph_get_context first.
+  //  Use codegraph_get_callers / get_callees to follow calls before you read whole files."
+}

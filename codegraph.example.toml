@@ -1,0 +1,53 @@
+# Copy to <repo root>/codegraph.toml. All settings are optional.
+# Paths are relative to this file. Secrets come from environment variables only.
+
+[repo]
+root = "."
+index_dir = ".codegraph"          # add to .gitignore
+max_file_bytes = 1_000_000
+exclude_dirs = [".git", "vendor", "node_modules", "build", "dist", "cache", ".codegraph"]
+exclude_globs = ["*.min.js", "*.min.css", "*.lock", "*.map"]
+
+[chunking]                        # change => run: codegraph index --rebuild
+chunk_tokens = 400
+chunk_lines = 120
+chunk_overlap = 5
+
+[retrieval]
+top_k = 30                        # candidates per channel before fusion
+rrf_k = 60                        # Reciprocal Rank Fusion constant
+graph_hops = 2
+graph_fanout = 15
+graph_seeds = 8
+context_tokens = 3000             # default budget of get_context
+
+# --- Embeddings -------------------------------------------------------------
+# A) No embedding model yet: keyword + symbol + graph search.
+[embedding]
+provider = "none"
+
+# B) Local Ollama, on demand (ollama pull qwen3-embedding:0.6b):
+# [embedding]
+# provider = "ollama"
+# base_url = "http://localhost:11434"
+# model = "qwen3-embedding:0.6b"
+# query_prefix = "Instruct: Given a question about a code base, retrieve the code that answers it\nQuery: "
+#
+#   nomic-embed-text instead needs:
+#   query_prefix = "search_query: "
+#   document_prefix = "search_document: "
+
+# C) Company server (OpenAI-compatible), when it has an embedding model:
+# [embedding]
+# provider = "openai"
+# base_url = "https://<your orbit server>/v1"
+# model = "<embedding model id from /v1/models>"
+# api_key_env = "CONOVA_API_KEY"
+
+# --- Chat model, only for `codegraph ask` ------------------------------------
+[chat]
+provider = "openai"
+base_url = "https://<your orbit server>/v1"   # same baseURL as in opencode.json
+model = "qwen3.8-27b"
+api_key_env = "CONOVA_API_KEY"
+timeout = 300
